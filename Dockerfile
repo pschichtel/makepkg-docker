@@ -22,7 +22,7 @@ RUN dir="$(mktemp -d)" \
  && sudo pacman -U --noconfirm "$pkg"-*.pkg.tar.zst \
  && popd \
  && rm -Rf "$dir" "$HOME/.cache" \
- && sudo pacman -Sccc
+ && sudo rm -Rf /var/cache/pacman/pkg
 
 RUN dir="$(mktemp -d)" \
  && pkg="paru" \
@@ -32,7 +32,7 @@ RUN dir="$(mktemp -d)" \
  && sudo pacman -U --noconfirm "$pkg"-*.pkg.tar.zst \
  && popd \
  && rm -Rf "$dir" "$HOME/.cache" \
- && sudo pacman -Sccc
+ && sudo rm -Rf /var/cache/pacman/pkg
 
 ARG OUTPUT_DIR="/packages"
 USER "root"

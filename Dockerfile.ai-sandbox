@@ -2,17 +2,45 @@ ARG BASE_IMAGE
 
 FROM $BASE_IMAGE
 
+# basic shit
+RUN sudo pacman -Sy --noconfirm htop bash-completion jq go-yq unzip binutils \
+ && sudo rm -Rf /var/cache/pacman/pkg
+
+# cntainer runtimes
+RUN sudo pacman -Sy --noconfirm docker docker-buildx docker-compose podman \
+ && sudo rm -Rf /var/cache/pacman/pkg
+
+# qemu stuff for hardware emulation
+RUN sudo pacman -Sy --noconfirm qemu-user-static qemu-user-static-binfmt \
+ && sudo rm -Rf /var/cache/pacman/pkg
+
+# kubernetes stuff
+RUN sudo pacman -Sy --noconfirm minikube kubectl helm \
+ && sudo rm -Rf /var/cache/pacman/pkg
+
+# build tools and runtimes
+RUN sudo pacman -Sy --noconfirm rust nodejs-lts-krypton npm jdk-openjdk gradle kotlin go \
+ && sudo rm -Rf /var/cache/pacman/pkg
+
+# debugging and reverse engineering tools
+RUN sudo pacman -Sy --noconfirm strace radare2 jadx \
+ && sudo rm -Rf /var/cache/pacman/pkg
+
+# browser stuff
+RUN sudo pacman -Sy --noconfirm chromium python-pillow \
+ && sudo rm -Rf /var/cache/pacman/pkg
+
+# claude-code
 RUN yay -S --noconfirm --answerdiff None --answerclean None claude-code \
  && rm -Rf ~/.cache/yay /packages/*
 
-RUN sudo pacman -Sy --noconfirm docker docker-compose podman chromium rust nodejs-lts-krypton npm htop bash-completion jq go-yq python-pillow radare2 jadx jdk-openjdk unzip binutils go minikube kubectl helm \
- && sudo pacman -Sccc --noconfirm
-
+# opencode
 RUN sudo pacman -Sy --noconfirm opencode \
- && sudo pacman -Sccc --noconfirm
+ && sudo rm -Rf /var/cache/pacman/pkg
 
+# qwen-code
 RUN sudo pacman -Sy --noconfirm qwen-code \
- && sudo pacman -Sccc --noconfirm
+ && sudo rm -Rf /var/cache/pacman/pkg
 
 RUN sudo systemctl enable containerd docker \
  && sudo systemctl mask systemd-firstboot.service \
