@@ -1,4 +1,4 @@
-FROM ghcr.io/archlinux/archlinux:base-devel@sha256:02eef603ff75e8f4001fd034a1e86946d4da41120371e7877aa139b159c28d3f
+FROM ghcr.io/archlinux/archlinux:base-devel@sha256:1941d56b46eada211d6798e4f9e37171b9997fd2c217494919bd576f5dfb4054
 
 RUN pacman -Syu --noconfirm \
  && pacman -S --needed --noconfirm sudo curl git \
