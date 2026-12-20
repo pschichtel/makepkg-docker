@@ -2,13 +2,23 @@ ARG BASE_IMAGE
 
 FROM $BASE_IMAGE
 
+# man pages
+RUN sudo pacman -Sy --noconfirm man-db \
+ && sudo rm -Rf /var/cache/pacman/pkg
+RUN sudo sed -ri 's|^NoExtract\s*=|#&|' /etc/pacman.conf
+
 # basic shit
-RUN sudo pacman -Sy --noconfirm htop bash-completion jq go-yq unzip binutils less \
+RUN sudo pacman -Sy --noconfirm vim nano htop bash-completion jq go-yq unzip binutils less man-db \
  && sudo rm -Rf /var/cache/pacman/pkg
 
-# cntainer runtimes
+# container runtimes
 RUN sudo pacman -Sy --noconfirm docker docker-buildx docker-compose podman crun fuse-overlayfs \
  && sudo rm -Rf /var/cache/pacman/pkg
+RUN sudo setcap cap_setuid+ep /usr/sbin/newuidmap \
+ && sudo setcap cap_setgid+ep /usr/sbin/newgidmap
+COPY ai-sandbox/podman-rootless.conf /etc/containers/containers.rootless.conf.d/50-ai-sandbox.conf
+COPY ai-sandbox/podman-rootful.conf /etc/containers/containers.rootful.conf.d/50-ai-sandbox.conf
+COPY ai-sandbox/podman.conf /etc/containers/containers.conf.d/50-ai-sandbox.conf
 
 # qemu stuff for hardware emulation
 RUN sudo pacman -Sy --noconfirm qemu-user-static qemu-user-static-binfmt \
