@@ -3,11 +3,11 @@ ARG BASE_IMAGE
 FROM $BASE_IMAGE
 
 # basic shit
-RUN sudo pacman -Sy --noconfirm htop bash-completion jq go-yq unzip binutils \
+RUN sudo pacman -Sy --noconfirm htop bash-completion jq go-yq unzip binutils less \
  && sudo rm -Rf /var/cache/pacman/pkg
 
 # cntainer runtimes
-RUN sudo pacman -Sy --noconfirm docker docker-buildx docker-compose podman \
+RUN sudo pacman -Sy --noconfirm docker docker-buildx docker-compose podman crun fuse-overlayfs \
  && sudo rm -Rf /var/cache/pacman/pkg
 
 # qemu stuff for hardware emulation
