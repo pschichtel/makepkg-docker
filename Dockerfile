@@ -5,7 +5,7 @@ FROM ghcr.io/archlinux/archlinux:base-devel@sha256:0513d06a791d551eac3018beb9f09
 
 # aarch64: Arch Linux has no official image (or port), so an equivalent of the base-devel image is bootstrapped
 # from the official Arch Linux ARM root filesystem.
-FROM --platform=$BUILDPLATFORM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS alarm-download
+FROM --platform=$BUILDPLATFORM docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS alarm-download
 RUN apk add --no-cache curl gnupg libarchive-tools
 COPY archlinuxarm/build-system.asc /build-system.asc
 # The files are only available via plain HTTP and change in place, the signature is what makes them trustworthy.
