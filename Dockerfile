@@ -1,7 +1,7 @@
 ARG TARGETARCH
 
 # x86_64: the official Arch Linux image
-FROM ghcr.io/archlinux/archlinux:base-devel@sha256:613150716391086bf7646b7d88e1db59ce11b4f608cb9f78c5b0ea1a77431181 AS base-amd64
+FROM ghcr.io/archlinux/archlinux:base-devel@sha256:0de304f10a1defe976ad1c03bce64827be1300e9ada18abc200e501d1b8eaf1b AS base-amd64
 
 # aarch64: Arch Linux has no official image (or port), so an equivalent of the base-devel image is bootstrapped
 # from the official Arch Linux ARM root filesystem.
